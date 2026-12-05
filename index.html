@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoTreas | AI agents for corporate treasury</title>
+<meta name="description" content="AutoTreas builds AI agents that handle daily cash positioning, cash forecasting, funding and hedge accounting work for corporate treasury teams. Runs privately in AWS, alongside your existing TMS.">
+<meta property="og:title" content="AutoTreas | AI agents for corporate treasury">
+<meta property="og:description" content="AI agents for cash management and hedge accounting, built on a private, serverless AWS architecture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autotreas.com/">
+<link rel="canonical" href="https://autotreas.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">A</span>AutoTreas</a>
+    <nav class="links">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI agents for corporate treasury</span>
+    <h1>Your treasury team's daily cash and hedge accounting work, handled by AI agents you can audit.</h1>
+    <p class="lead">AutoTreas runs the routine work of treasury: reconciling cash positions, building forecasts, proposing funding moves, and testing hedge effectiveness. It shows every step it took, and a person approves before anything is booked.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Request a demo</a>
+      <a class="btn ghost" href="#product">See what it does</a>
+    </div>
+  </div>
+</section>
+
+<section id="product" class="alt">
+  <div class="wrap">
+    <h2>Six workflows, two desks</h2>
+    <p class="sub">AutoTreas covers the treasury tasks that take the most analyst hours each day and each period end. It works alongside the treasury management system and ERP you already use.</p>
+
+    <span class="tag">Cash management</span>
+    <div class="grid g3" style="margin-bottom:34px">
+      <div class="card">
+        <div class="icon">⇄</div>
+        <h3>Cash positioning and reconciliation</h3>
+        <p>Pulls bank statements (MT940, camt.053, BAI2) every morning, matches them to expected flows, and builds the day's cash position by entity, bank and currency.</p>
+        <ul><li>Flags unmatched items with a likely cause</li><li>Explains movements against yesterday</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon">↗</div>
+        <h3>Cash forecasting</h3>
+        <p>Builds short-term and 13-week forecasts from AP, AR, payroll and historical flows, then tracks forecast against actuals so accuracy improves each cycle.</p>
+        <ul><li>Variance analysis written in plain language</li><li>Scenario runs on demand</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon">⇅</div>
+        <h3>Funding and liquidity</h3>
+        <p>Proposes sweeps, intercompany loans and short-term investments to cover shortfalls and put surplus cash to work, within your policy limits.</p>
+        <ul><li>Checks counterparty and policy limits first</li><li>Sends proposals for approval, never executes alone</li></ul>
+      </div>
+    </div>
+
+    <span class="tag">Risk and hedge accounting</span>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon">§</div>
+        <h3>Hedge designation and documentation</h3>
+        <p>Drafts hedge documentation under IFRS 9 and ASC 815: the hedged item, hedging instrument, risk being hedged, and the method used to assess effectiveness.</p>
+        <ul><li>Cites the relevant standard for each choice</li><li>Keeps documentation versioned for audit</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon">∑</div>
+        <h3>Effectiveness testing</h3>
+        <p>Chooses and runs the right test for each relationship, such as dollar offset, regression analysis or critical terms match, and explains the result.</p>
+        <ul><li>Investigates failed tests and suggests fixes</li><li>Flags rebalancing and de-designation cases</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon">✎</div>
+        <h3>Period-end accounting entries</h3>
+        <p>Calculates fair value changes, splits effective and ineffective portions, and prepares OCI and P&amp;L journal entries ready for review.</p>
+        <ul><li>Full trail from trade data to journal line</li><li>Reviewer sign-off before posting</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Each workflow is an agent with a clear job, a fixed set of tools, and a human approval step. It never guesses quietly.</p>
+    <div class="grid g2 steps">
+      <div class="step"><h3>Connect your data</h3><p>Read-only connections to bank files, your TMS exports and your ERP. Data stays in a private environment in your chosen AWS region.</p></div>
+      <div class="step"><h3>Agents do the work</h3><p>Agents reconcile, forecast, test and calculate, using your treasury policies and accounting standards as their reference.</p></div>
+      <div class="step"><h3>Every step is shown</h3><p>Each result comes with its sources, calculations and reasoning, so an analyst or auditor can follow exactly how it was reached.</p></div>
+      <div class="step"><h3>A person approves</h3><p>Nothing is booked or executed until an authorised user approves it. Approvals and changes are logged permanently.</p></div>
+    </div>
+
+    <h3 style="margin:56px 0 18px">Architecture</h3>
+    <div class="arch">
+      <div class="layer"><b>Data</b><span>Encrypted S3 data lake, columnar storage, queried with Athena</span></div>
+      <div class="layer"><b>Knowledge</b><span>Retrieval over your policies, IFRS 9 and ASC 815 guidance</span></div>
+      <div class="layer"><b>Agents</b><span>Amazon Bedrock models, orchestrated serverless with Step Functions and Lambda</span></div>
+      <div class="layer"><b>Controls</b><span>Private VPC, KMS keys, CloudTrail audit, guardrails and evaluations</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="alt">
+  <div class="wrap">
+    <h2>Built for enterprise from the first line</h2>
+    <p class="sub">Treasury data is some of the most sensitive data a company holds. AutoTreas is designed around that.</p>
+    <ul class="checks">
+      <li>Runs fully serverless on AWS, inside a private VPC</li>
+      <li>Your data is never used to train shared models</li>
+      <li>Encryption at rest and in transit with customer-managed keys</li>
+      <li>Separate accounts for workloads, logs and security tooling</li>
+      <li>Immutable audit trail of every agent action and approval</li>
+      <li>Role-based access with single sign-on</li>
+      <li>Read-only connections to source systems by default</li>
+      <li>Model guardrails and automated quality evaluations on every release</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <h2>About AutoTreas</h2>
+      <p class="sub" style="margin-bottom:18px">Treasury teams still spend most of their day on manual matching, spreadsheet forecasts and period-end calculations. We think that work should be done by agents that are accurate, explainable and auditable, so treasurers can spend their time on decisions.</p>
+      <p style="color:var(--ink2)">AutoTreas is founded by Abhinav Goli, a treasury technology specialist with hands-on experience in cash management and hedge accounting implementations for corporate treasury teams. The company is based in Hyderabad, India.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Design partner program</span>
+      <h3>Work with us on the product</h3>
+      <p>We're looking for a small group of corporate treasury teams to help shape the product. Design partners get early access, direct input on the roadmap, and preferential pricing.</p>
+      <p style="margin-top:16px"><a class="btn" href="#contact">Become a design partner</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <h2>Request a demo</h2>
+      <p class="sub" style="margin-bottom:18px">Tell us a little about your treasury setup and we'll arrange a walkthrough of the workflows that matter to you.</p>
+      <p style="color:var(--ink2)">Email: <a href="mailto:abhinav.goli@autotreas.com">abhinav.goli@autotreas.com</a><br>Location: Hyderabad, India</p>
+    </div>
+    <form class="contact card" id="contactForm">
+      <div><label for="n">Name</label><input id="n" name="name" required></div>
+      <div><label for="e">Work email</label><input id="e" name="email" type="email" required></div>
+      <div><label for="c">Company</label><input id="c" name="company"></div>
+      <div><label for="i">Most interested in</label>
+        <select id="i" name="interest">
+          <option>Cash positioning and reconciliation</option>
+          <option>Cash forecasting</option>
+          <option>Funding and liquidity</option>
+          <option>Hedge accounting</option>
+          <option>Design partner program</option>
+        </select></div>
+      <div><label for="m">Message</label><textarea id="m" name="message"></textarea></div>
+      <button class="btn" type="submit">Send request</button>
+      <p class="formnote">This opens your email app with the details filled in. If nothing opens, email us directly at <a href="mailto:abhinav.goli@autotreas.com">abhinav.goli@autotreas.com</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Spend less time on reconciliation, more on decisions.</h2>
+        <p>See how AutoTreas fits alongside your existing treasury system.</p>
+      </div>
+      <a class="btn" href="#contact">Request a demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> AutoTreas. All rights reserved.</div>
+    <div class="fl">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:abhinav.goli@autotreas.com">abhinav.goli@autotreas.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('contactForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var el = ev.target.elements;
+  function v(k) { return el[k].value.trim(); }
+  var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nCompany: ' + v('company') +
+             '\nInterested in: ' + v('interest') + '\n\n' + v('message');
+  window.location.href = 'mailto:abhinav.goli@autotreas.com?subject=' +
+    encodeURIComponent('Demo request: ' + (v('company') || v('name'))) +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
