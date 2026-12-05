@@ -2,10 +2,20 @@
 
 Static site: plain HTML/CSS, no build step. Every file in this folder is served from the site root.
 
-## Current state (checked 5 Dec 2026)
+## Current state (5 Dec 2026)
 
 | Item | Status |
 |---|---|
+| Registrar / DNS | Squarespace Domains (`nse1-4.squarespacedns.com`) |
+| Website | **Live** on GitHub Pages: https://autotreas.com (Let's Encrypt certificate, HTTPS enforced; `www` and `http` redirect to `https://autotreas.com/`) |
+| Repo | https://github.com/abhinavgoli-ship-it/autotreas-site (Pages from `main` / root) |
+| Email | Google Workspace: MX `smtp.google.com`, SPF, DKIM (`google._domainkey`), DMARC `p=none` |
+
+**Don't delete or change the Google Workspace records** (MX, the SPF TXT, `google._domainkey`, `_dmarc`) while editing DNS.
+
+Lesson from setup: after changing DNS, GitHub's own resolver kept the old Squarespace records cached for the 4-hour TTL and refused to issue a certificate until they expired. If a certificate ever stalls, wait out the old TTL, then remove and re-add the custom domain in Settings → Pages.
+
+---|---|
 | Registrar / DNS | Squarespace Domains (`nse1-4.squarespacedns.com`) |
 | Website | autotreas.com serves a Squarespace **"Coming Soon"** page. It must be replaced before applying to AWS Activate. |
 | Email | Google Workspace: MX `smtp.google.com`, SPF and DKIM (`google._domainkey`) are in place. |
