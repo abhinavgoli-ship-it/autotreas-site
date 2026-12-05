@@ -17,17 +17,17 @@ Static site: plain HTML/CSS, no build step. Every file in this folder is served 
 
 ## 1. Put the site on GitHub Pages
 
-1. Create a GitHub account (or use an existing one). This guide calls it `<username>`.
+1. Create a GitHub account (or use an existing one). This guide calls it `abhinavgoli-ship-it`.
 2. Create a **public** repository named `autotreas-site`. Don't add a README.
 3. Push this folder:
    ```bash
    cd ~/autotreas-site
-   git remote add origin https://github.com/<username>/autotreas-site.git
+   git remote add origin https://github.com/abhinavgoli-ship-it/autotreas-site.git
    git push -u origin main
    ```
    (GitHub asks for a personal access token as the password: Settings → Developer settings → Fine-grained tokens, with Contents read/write on this repo.)
 4. In the repo: **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
-5. Recommended, to prevent domain takeover: on the account, open **Settings → Pages → Add a domain**, enter `autotreas.com`, and add the TXT record it shows (`_github-pages-challenge-<username>`) in Squarespace DNS.
+5. Recommended, to prevent domain takeover: on the account, open **Settings → Pages → Add a domain**, enter `autotreas.com`, and add the TXT record it shows (`_github-pages-challenge-abhinavgoli-ship-it`) in Squarespace DNS.
 
 ## 2. Point the domain at GitHub (Squarespace DNS)
 
@@ -47,7 +47,7 @@ Squarespace: **Domains → autotreas.com → DNS → DNS Settings**.
 | `@` | AAAA | `2606:50c0:8001::153` |
 | `@` | AAAA | `2606:50c0:8002::153` |
 | `@` | AAAA | `2606:50c0:8003::153` |
-| `www` | CNAME | `<username>.github.io` |
+| `www` | CNAME | `abhinavgoli-ship-it.github.io` |
 
 4. In the repo's **Settings → Pages**, set Custom domain to `autotreas.com` (the `CNAME` file already contains it). When the DNS check passes, tick **Enforce HTTPS**. The certificate can take up to an hour.
 
@@ -67,7 +67,7 @@ Also confirm that **abhinav.goli@autotreas.com is a real mailbox** (or an alias)
 
 ```bash
 dig +short autotreas.com A          # four 185.199.x.153 addresses
-dig +short www.autotreas.com        # <username>.github.io → 185.199.x.153
+dig +short www.autotreas.com        # abhinavgoli-ship-it.github.io → 185.199.x.153
 dig +short autotreas.com MX         # still smtp.google.com
 dig +short _dmarc.autotreas.com TXT
 curl -sI https://autotreas.com | head -1          # HTTP/2 200
