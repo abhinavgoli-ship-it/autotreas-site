@@ -31,7 +31,7 @@ const topic=$('#topic')
 function prepareDraft(){
  const request=topic.selectedIndex===0?'Could we schedule a demo of AutoTreas?':'Could we schedule a demo of '+topic.value.toLowerCase()+' in AutoTreas?'
  const body='Hello AutoTreas team,\n\n'+request+' Please let me know what times are available.\n'
- $('#draft').href='mailto:info@autotreas.com?subject='+encodeURIComponent('AutoTreas demo request — '+topic.value)+'&body='+encodeURIComponent(body)
+ $('#draft').href='mailto:information@autotreas.com?subject='+encodeURIComponent('AutoTreas demo request — '+topic.value)+'&body='+encodeURIComponent(body)
 }
 topic.onchange=prepareDraft
 all('.demo').forEach(b=>b.onclick=()=>{prepareDraft();dialog.showModal()})
